@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <div class="result-box">
+
+        <h2 class="result-title">🌱 Prediction Result</h2>
+
+        <p class="result-value">
+            {{ result }} tons/hectare
+        </p>
+
+        <div class="result-actions">
+            <a href="/" class="link-primary">Go Back</a>
+            <a href="/dashboard" class="link-secondary">View Dashboard</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

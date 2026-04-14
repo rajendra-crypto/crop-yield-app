@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">🌾 AgroPredict</h2>
+
+        <nav>
+            <a href="/">🏠 Home</a>
+            <a href="/dashboard" class="active">📊 Dashboard</a>
+            <a href="/logout" class="logout">🚪 Logout</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <h1 class="title">📊 Dashboard Overview</h1>
+
+        <!-- KPI CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <p>Total Predictions</p>
+                <h2>{{ data|length }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Average Yield</p>
+                <h2>
+                    {{ (yields|sum / yields|length) if yields|length > 0 else 0 }}
+                </h2>
+            </div>
+
+            <div class="card">
+                <p>Top Crop</p>
+                <h2>{{ crops[0] if crops else "N/A" }}</h2>
+            </div>
+
+        </div>
+
+        <!-- BAR CHART -->
+        <div class="chart-box">
+            <h3>📈 Yield Analysis</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+
+        <!-- ADVANCED ANALYTICS -->
+        <div class="analytics">
+
+            <div class="chart-box">
+                <h3>🥧 Crop Distribution</h3>
+                <canvas id="pieChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3>📈 Yield Trend</h3>
+                <canvas id="lineChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- AVG BAR -->
+        <div class="chart-box">
+            <h3>📊 Average Yield by Crop</h3>
+            <canvas id="avgChart"></canvas>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-box">
+            <h3>📋 Prediction History</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Crop</th>
+                        <th>Temp</th>
+                        <th>Rainfall</th>
+                        <th>Soil</th>
+                        <th>Area</th>
+                        <th>Yield</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        <td>{{ row[0] }}</td>
+                        <td>{{ row[1] }}</td>
+                        <td>{{ row[2] }}</td>
+                        <td>{{ row[3] }}</td>
+                        <td>{{ row[4] }}</td>
+                        <td>{{ row[5] }}</td>
+                        <td class="highlight">{{ row[6] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // SAFE DATA (prevents crash)
+    const crops = {{ crops | tojson | safe }};
+    const yields = {{ yields | tojson | safe }};
+    const cropLabels = {{ crop_labels | tojson | safe }};
+    const avgYields = {{ avg_yields | tojson | safe }};
+    const ids = {{ ids | tojson | safe }};
+
+    // BAR CHART
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: crops,
+            datasets: [{
+                label: 'Yield',
+                data: yields,
+                backgroundColor: '#22c55e'
+            }]
+        }
+    });
+
+    // PIE CHART
+    new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+            labels: cropLabels,
+            datasets: [{
+                data: avgYields
+            }]
+        }
+    });
+
+    // LINE CHART
+    new Chart(document.getElementById('lineChart'), {
+        type: 'line',
+        data: {
+            labels: ids,
+            datasets: [{
+                label: 'Yield Trend',
+                data: yields,
+                fill: false,
+                tension: 0.3,
+                borderColor: '#3b82f6'
+            }]
+        }
+    });
+
+    // AVG BAR CHART
+    new Chart(document.getElementById('avgChart'), {
+        type: 'bar',
+        data: {
+            labels: cropLabels,
+            datasets: [{
+                label: 'Average Yield',
+                data: avgYields,
+                backgroundColor: '#6366f1'
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>

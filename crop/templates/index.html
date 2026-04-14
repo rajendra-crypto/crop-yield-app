@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Crop Yield Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1 class="logo">🌾 AgroPredict</h1>
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main-container">
+
+    <div class="form-container">
+
+        <h2 class="form-title">
+            🌱 Smart Crop Yield Prediction
+        </h2>
+
+        <form action="/predict" method="post">
+
+            <div class="form-group">
+                <label>Crop Type</label>
+                <select name="crop">
+                    <option>Rice</option>
+                    <option>Wheat</option>
+                    <option>Maize</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Temperature (°C)</label>
+                <input type="number" name="temperature" placeholder="Enter temperature">
+            </div>
+
+            <div class="form-group">
+                <label>Rainfall (mm)</label>
+                <input type="number" name="rainfall" placeholder="Enter rainfall">
+            </div>
+
+            <div class="form-group">
+                <label>Soil Type</label>
+                <select name="soil">
+                    <option>Clay</option>
+                    <option>Loamy</option>
+                    <option>Sandy</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Area (hectares)</label>
+                <input type="number" name="area" placeholder="Enter area">
+            </div>
+
+            <button class="btn-primary">🚀 Predict Yield</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
